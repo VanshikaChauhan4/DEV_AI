@@ -8,6 +8,7 @@ RUN mvn -B clean verify
 # Run the packaged application on a smaller Java 17 runtime image.
 FROM eclipse-temurin:17-jre
 WORKDIR /app
+RUN mkdir -p /app/data
 ENV JAVA_OPTS=""
 COPY --from=build /workspace/target/devai-backend-0.1.0.jar /app/app.jar
 EXPOSE 8080

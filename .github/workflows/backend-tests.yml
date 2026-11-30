@@ -1,4 +1,4 @@
-name: Backend tests
+name: Backend tests and container build
 on:
   push:
     branches: [main, 'feature/**']
@@ -6,7 +6,7 @@ on:
   pull_request:
     paths: ['backend/**', '.github/workflows/backend-tests.yml']
 jobs:
-  test:
+  test-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -20,3 +20,5 @@ jobs:
       - name: Run Spring Boot tests
         working-directory: backend
         run: mvn --batch-mode --no-transfer-progress test
+      - name: Build backend Docker image
+        run: docker build -f backend/Dockerfile -t devmind-backend:ci .

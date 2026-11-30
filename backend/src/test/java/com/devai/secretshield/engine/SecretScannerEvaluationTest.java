@@ -13,7 +13,7 @@ class SecretScannerEvaluationTest {
     static Stream<org.junit.jupiter.params.provider.Arguments> representativeInputs() {
         return Stream.of(
             org.junit.jupiter.params.provider.Arguments.of("GitHub token", "token=ghp_abcdefghijklmnopqrstuvwxyz1234567890", true),
-            org.junit.jupiter.params.provider.Arguments.of("AWS access key", "aws_access_key_id=AKIAIOSFODNN7EXAMPLE", true),
+            org.junit.jupiter.params.provider.Arguments.of("AWS access key", "aws_access_key_id=AKIAIOSFODNN7ABCD123", true),
             org.junit.jupiter.params.provider.Arguments.of("Google API key", "apiKey=AIzaSyA1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q", true),
             org.junit.jupiter.params.provider.Arguments.of("JWT", "Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U", true),
             org.junit.jupiter.params.provider.Arguments.of("Private key marker", "-----BEGIN PRIVATE KEY-----\nFAKEKEYMATERIAL\n-----END PRIVATE KEY-----", true),

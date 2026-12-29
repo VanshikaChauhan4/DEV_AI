@@ -23,12 +23,12 @@ export default function ChangeImpactRadar() {
     finally { setBusy(false); }
   };
   return <main className="cir-page">
-    <nav className="cir-nav"><a href="/">← DevMind AI</a><a href="/tools/secrets">Secret Shield</a><span>Change Impact Radar</span></nav>
+
     <header className="cir-hero"><div className="cir-eyebrow"><Activity size={15}/> ENGINEERING RISK / HEURISTIC MODE</div><h1>Change Impact <em>Radar</em></h1><p>Estimate merge risk with transparent signals. Every point is explained—no black-box verdict.</p></header>
     <div className="cir-layout">
       <section className="cir-panel cir-input-panel"><div className="cir-panel-head"><span className="cir-index">01</span><div><h2>Describe your change</h2><p>Include changed files, systems touched and test status. Do not paste secrets.</p></div></div>
         <div className="cir-examples">{examples.map((ex,i)=><button key={i} onClick={()=>{setInput(ex);setResult(null);setError('')}}>Example {i+1}</button>)}</div>
-        <textarea value={input} onChange={e=>{setInput(e.target.value);setResult(null)}} placeholder="Example: Update JWT role checks, modify user repository, add migration… Mention tests that were run or are missing." maxLength={30000}/>
+        <textarea aria-label="Describe your change" value={input} onChange={e=>{setInput(e.target.value);setResult(null)}} placeholder="Example: Update JWT role checks, modify user repository, add migration… Mention tests that were run or are missing." maxLength={30000}/>
         <div className="cir-input-foot"><span>{input.length.toLocaleString()} / 30,000 characters</span><button className="cir-primary" onClick={run} disabled={!input.trim()||busy}>{busy?'Scoring signals…':'Analyze change'} <ArrowRight size={16}/></button></div>
         {error&&<div className="cir-error" role="alert"><AlertTriangle size={16}/>{error}</div>}
         <div className="cir-privacy"><Shield size={16}/><span>Input is processed by this backend endpoint and is not saved by Change Impact Radar.</span></div>
